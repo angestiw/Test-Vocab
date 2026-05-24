@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary Test by Anges</title>
+<meta name="description" content="Ikuti Vocabulary Test untuk mengetahui sejauh mana kemampuan vocabulary bahasa Inggrismu melalui 50 pertanyaan singkat.">
+<meta name="keywords" content="vocabulary quiz, kuis vocabulary, tes kosakata bahasa Inggris, Anges, English quiz">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1A6FE8;
+    --blue-dark: #1558c0;
+    --blue-light: #E8F1FD;
+    --text: #1a1a2e;
+    --text-muted: #6b7280;
+    --white: #ffffff;
+    --bg: #f7f9fc;
+    --border: #e5e7eb;
+    --card-bg: #ffffff;
+    --shadow: 0 10px 30px rgba(26, 111, 232, 0.05);
+    --radius: 16px;
+    --font: 'Poppins', sans-serif;
+  }
+
+  body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  .quiz-container {
+    width: 100%;
+    max-width: 680px;
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .progress-bar-track {
+    width: 100%;
+    height: 6px;
+    background-color: #f0f2f5;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue), #5496f2);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .quiz-header {
+    padding: 2rem 2.5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .quiz-header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: -0.3px;
+  }
+
+  .question-counter {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background-color: var(--bg);
+    padding: 0.4rem 0.8rem;
+    border-radius: 30px;
+  }
+
+  .quiz-body {
+    padding: 2.5rem;
+    flex-grow: 1;
+  }
+
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  .intro-panel { text-align: center; }
+  .intro-panel h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 1rem; color: #111827; letter-spacing: -0.5px; }
+  .intro-panel p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem; }
+
+  .input-group {
+    text-align: left;
+    max-width: 400px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #374151;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    font-family: var(--font);
+    font-size: 1rem;
+    color: var(--text);
+    outline: none;
+    transition: all 0.2s;
+    background-color: #fafbfc;
+  }
+
+  .input-group input:focus {
+    border-color: var(--blue);
+    background-color: var(--white);
+    box-shadow: 0 0 0 4px rgba(26, 111, 232, 0.1);
+  }
+
+  .btn-primary {
+    font-family: var(--font);
+    background-color: var(--blue);
+    color: var(--white);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(26, 111, 232, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--blue-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(26, 111, 232, 0.25);
+  }
+
+  .btn-primary:disabled {
+    background-color: #cbd5e1;
+    color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .level-tag {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    background-color: rgba(26, 111, 232, 0.08);
+    color: var(--blue);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 30px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .question-text {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    color: #111827;
+  }
+
+  .options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .option-button {
+    width: 100%;
+    text-align: left;
+    padding: 1.1rem 1.5rem;
+    background-color: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .option-button:hover {
+    border-color: #b4d3fe;
+    background-color: #fcfdfe;
+  }
+
+  .option-button.selected {
+    border-color: var(--blue);
+    background-color: var(--blue-light);
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  .quiz-footer {
+    padding: 1.5rem 2.5rem;
+    border-top: 1px solid var(--border);
+    background-color: #fafbfc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-hint {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  @media(min-width: 500px) {
+    .results-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .result-card {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .result-card h3 {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+  }
+
+  .result-main-val {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1.2;
+    margin-bottom: 0.25rem;
+  }
+
+  .result-sub-text {
+    font-size: 0.85rem;
+    color: #4b5563;
+    font-weight: 500;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <div class="progress-bar-track" id="progressTrack">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+
+  <div class="quiz-header">
+    <h1 id="panelTitle">Vocabulary Test</h1>
+    <span class="question-counter" id="questionCounter">Info</span>
+  </div>
+
+  <div class="quiz-body">
+    <div class="view-panel active" id="introView">
+      <div class="intro-panel">
+        <h2>Uji Kosakata Bahasa Inggris Anda</h2>
+        <p>Take this 50 question adaptive vocabulary test to find out your estimated English proficiency level based on the ANGES Personal Standards.</p>
+        
+        <div class="input-group">
+          <label for="participantName">Your Full Name</label>
+          <input type="text" id="participantName" placeholder="Ketik nama Anda di sini..." autocomplete="off">
+        </div>
+
+        <button class="btn-primary" id="startBtn" disabled>Start NOW</button>
+      </div>
+    </div>
+
+    <div class="view-panel" id="questionView">
+      <div class="level-tag" id="levelTag">A1 - Beginner</div>
+      <div class="question-text" id="questionText">Loading question...</div>
+      <div class="options-container" id="optionsGrid"></div>
+    </div>
+
+    <div class="view-panel" id="resultView">
+      <div class="results-grid">
+        <div class="result-card" style="grid-column: 1 / -1; background-color: var(--blue-light); border-color: #b4d3fe;">
+          <h3>Prediksi Level Kompetensi</h3>
+          <div class="result-main-val" id="predictedLevel" style="font-size: 2.25rem;">A1</div>
+          <p class="result-sub-text" id="displayParticipantName" style="font-weight: 700; color: var(--blue); margin-top: 0.25rem;">Nama Peserta</p>
+        </div>
+        <div class="result-card">
+          <h3>Akurasi Jawaban</h3>
+          <div class="result-main-val" id="accuracyValue">0%</div>
+          <p class="result-sub-text" id="completionValue">0 dari 50 Benar</p>
+        </div>
+        <div class="result-card">
+          <h3>Total Skor Game</h3>
+          <div class="result-main-val" id="scoreValue">0</div>
+          <p class="result-sub-text">Poin akumulasi level</p>
+        </div>
+      </div>
+      <div id="reviewContainer" style="margin-top: 2rem; text-align: left;"></div>
+    </div>
+  </div>
+
+  <div class="quiz-footer">
+    <span class="footer-hint" id="footerNote">Tidak disarankan memakai nama samaran.</span>
+    <button class="btn-primary" id="nextBtn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem; border-radius: 8px;" disabled>Lanjut</button>
+    <button class="btn-primary hidden" id="restartBtn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem; border-radius: 8px;">Ulangi Tes</button>
+  </div>
+</div>
+
+<script>
+  // KUNCI JAWABAN LANGSUNG MENGGUNAKAN TEKS BIASA (PLAIN TEXT)
+  const quizQuestions = [
+    { id: 1, level: 1, word: "apple", options: ["apel", "pisang", "jeruk", "mangga"], correctAnswer: "apel" },
+    { id: 2, level: 1, word: "book", options: ["buku", "pena", "pensil", "meja"], correctAnswer: "buku" },
+    { id: 3, level: 1, word: "cat", options: ["anjing", "kucing", "burung", "tikus"], correctAnswer: "kucing" },
+    { id: 4, level: 1, word: "house", options: ["rumah", "gedung", "toko", "kantor"], correctAnswer: "rumah" },
+    { id: 5, level: 1, word: "water", options: ["air", "api", "tanah", "udara"], correctAnswer: "air" },
+    { id: 6, level: 1, word: "chair", options: ["kursi", "meja", "lemari", "pintu"], correctAnswer: "kursi" },
+    { id: 7, level: 1, word: "sun", options: ["matahari", "bulan", "bintang", "awan"], correctAnswer: "matahari" },
+    { id: 8, level: 1, word: "friend", options: ["teman", "musuh", "guru", "dokter"], correctAnswer: "teman" },
+    { id: 9, level: 1, word: "school", options: ["sekolah", "pasar", "rumah sakit", "stasiun"], correctAnswer: "sekolah" },
+    { id: 10, level: 1, word: "happy", options: ["sedih", "marah", "senang", "takut"], correctAnswer: "senang" },
+    { id: 11, level: 2, word: "beautiful", options: ["cantik", "jelek", "pintar", "kaya"], correctAnswer: "cantik" },
+    { id: 12, level: 2, word: "journey", options: ["perjalanan", "tujuan", "istirahat", "pertemuan"], correctAnswer: "perjalanan" },
+    { id: 13, level: 2, word: "danger", options: ["bahaya", "aman", "nyaman", "damai"], correctAnswer: "bahaya" },
+    { id: 14, level: 2, word: "library", options: ["perpustakaan", "laboratorium", "kantor", "toko buku"], correctAnswer: "perpustakaan" },
+    { id: 15, level: 2, word: "weather", options: ["cuaca", "iklim", "suhu", "angin"], correctAnswer: "cuaca" },
+    { id: 16, level: 2, word: "shadow", options: ["bayangan", "cahaya", "gelap", "pantulan"], correctAnswer: "bayangan" },
+    { id: 17, level: 2, word: "bridge", options: ["jembatan", "jalan", "sungai", "terowongan"], correctAnswer: "jembatan" },
+    { id: 18, level: 2, word: "kitchen", options: ["dapur", "kamar tidur", "kamar mandi", "ruang tamu"], correctAnswer: "dapur" },
+    { id: 19, level: 2, word: "mountain", options: ["gunung", "pantai", "lembah", "sungai"], correctAnswer: "gunung" },
+    { id: 20, level: 2, word: "honest", options: ["jujur", "bohong", "setia", "ramah"], correctAnswer: "jujur" },
+    { id: 21, level: 3, word: "government", options: ["pemerintah", "masyarakat", "negara", "hukum"], correctAnswer: "pemerintah" },
+    { id: 22, level: 3, word: "environment", options: ["lingkungan", "ekosistem", "alam", "cuaca"], correctAnswer: "lingkungan" },
+    { id: 23, level: 3, word: "experience", options: ["pengalaman", "pengetahuan", "Keahlian", "pelajaran"], correctAnswer: "pengalaman" },
+    { id: 24, level: 3, word: "challenge", options: ["tantangan", "peluang", "hambatan", "masalah"], correctAnswer: "tantangan" },
+    { id: 25, level: 3, word: "opportunity", options: ["kesempatan", "pilihan", "keberuntungan", "rencana"], correctAnswer: "kesempatan" },
+    { id: 26, level: 3, word: "decision", options: ["keputusan", "pertimbangan", "pilihan", "pendapat"], correctAnswer: "keputusan" },
+    { id: 27, level: 3, word: "development", options: ["perkembangan", "pertumbuhan", "perubahan", "kemajuan"], correctAnswer: "perkembangan" },
+    { id: 28, level: 3, word: "influence", options: ["pengaruh", "dampak", "akibat", "manfaat"], correctAnswer: "pengaruh" },
+    { id: 29, level: 3, word: "responsibility", options: ["tanggung jawab", "tugas", "kewajiban", "hak"], correctAnswer: "tanggung jawab" },
+    { id: 30, level: 3, word: "knowledge", options: ["pengetahuan", "pendidikan", "wawasan", "kecerdasan"], correctAnswer: "pengetahuan" },
+    { id: 31, level: 4, word: "consequence", options: ["konsekuensi", "sebab", "alasan", "tujuan"], correctAnswer: "konsekuensi" },
+    { id: 32, level: 4, word: "significant", options: ["signifikan", "sepele", "biasa", "jelas"], correctAnswer: "signifikan" },
+    { id: 33, level: 4, word: "investigate", options: ["menyelidiki", "memeriksa", "mencari", "menemukan"], correctAnswer: "menyelidiki" },
+    { id: 34, level: 4, word: "hypothesis", options: ["hipotesis", "kesimpulan", "bukti", "teori"], correctAnswer: "hipotesis" },
+    { id: 35, level: 4, word: "ambiguous", options: ["ambigu", "jelas", "pasti", "membingungkan"], correctAnswer: "ambigu" },
+    { id: 36, level: 4, word: "subsequent", options: ["berikutnya", "sebelumnya", "sementara", "akhirnya"], correctAnswer: "berikutnya" },
+    { id: 37, level: 4, word: "unprecedented", options: ["belum pernah terjadi sebelumnya", "sering terjadi", "biasa saja", "luar biasa"], correctAnswer: "belum pernah terjadi sebelumnya" },
+    { id: 38, level: 4, word: "scarcity", options: ["kelangkaan", "kelebihan", "kekurangan", "Kebutuhan"], correctAnswer: "kelangkaan" },
+    { id: 39, level: 4, word: "implement", options: ["melaksanakan", "merencanakan", "membuat", "mengubah"], correctAnswer: "melaksanakan" },
+    { id: 40, level: 4, word: "volatile", options: ["tidak stabil", "tetap", "aman", "berbahaya"], correctAnswer: "tidak stabil" },
+    { id: 41, level: 5, word: "ephemeral", options: ["fana / jangka pendek", "abadi", "indah", "berharga"], correctAnswer: "fana / jangka pendek" },
+    { id: 42, level: 5, word: "ubiquitous", options: ["ada di mana-mana", "langka", "tersembunyi", "terbatas"], correctAnswer: "ada di mana-mana" },
+    { id: 43, level: 5, word: "capricious", options: ["berubah-ubah", "konsisten", "tegas", "setia"], correctAnswer: "berubah-ubah" },
+    { id: 44, level: 5, word: "pernicious", options: ["merusak / berbahaya", "menguntungkan", "sepele", "berguna"], correctAnswer: "merusak / berbahaya" },
+    { id: 45, level: 5, word: "obfuscate", options: ["membingungkan / mengaburkan", "menjelaskan", "menyederhanakan", "menyembunyikan"], correctAnswer: "membingungkan / mengaburkan" },
+    { id: 46, level: 5, word: "serendipity", options: ["kebetulan yang menyenangkan", "kesialan", "takdir", "usaha"], correctAnswer: "kebetulan yang menyenangkan" },
+    { id: 47, level: 5, word: "recalcitrant", options: ["membangkang", "patuh", "lemah", "malas"], correctAnswer: "membangkang" },
+    { id: 48, level: 5, word: "garrulous", options: ["banyak bicara", "pendiam", "pemalu", "ramah"], correctAnswer: "banyak bicara" },
+    { id: 49, level: 5, word: "fastidious", options: ["sangat teliti / cerewet", "ceroboh", "santai", "mudah puas"], correctAnswer: "sangat teliti / cerewet" },
+    { id: 50, level: 5, word: "cacophony", options: ["suara gaduh / sumbang", "harmoni", "kesunyian", "musik"], correctAnswer: "suara gaduh / sumbang" }
+  ];
+
+  let state = {
+    participantName: "",
+    currentStep: 0,
+    score: 0,
+    correctCount: 0,
+    selectedAnswer: null,
+    activeQuestions: [],
+    answers: []
+  };
+
+  const urlSheets = "https://script.google.com/macros/s/AKfycby-eqFKGBfVuncDAq6NaH_mk_HKNtO-_EP3L5hATMM0wdrQMj5x_fn5_pbEtBPidDdd/exec";
+
+  const introView = document.getElementById("introView");
+  const questionView = document.getElementById("questionView");
+  const resultView = document.getElementById("resultView");
+  const optionsGrid = document.getElementById("optionsGrid");
+  const questionText = document.getElementById("questionText");
+  const levelTag = document.getElementById("levelTag");
+  
+  const progressFill = document.getElementById("progressFill");
+  const progressTrack = document.getElementById("progressTrack");
+  const panelTitle = document.getElementById("panelTitle");
+  const questionCounter = document.getElementById("questionCounter");
+  
+  const startBtn = document.getElementById("startBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const restartBtn = document.getElementById("restartBtn");
+  const footerNote = document.getElementById("footerNote");
+  const nameInput = document.getElementById("participantName");
+
+  const scoreValue = document.getElementById("scoreValue");
+  const accuracyValue = document.getElementById("accuracyValue");
+  const completionValue = document.getElementById("completionValue");
+
+  function shuffle(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  nameInput.addEventListener("input", () => {
+    const val = nameInput.value.trim();
+    startBtn.disabled = val.length < 2;
+    footerNote.textContent = val.length >= 2 ? "Tekan tombol Mulai untuk memulai tes." : "Isi nama Anda terlebih dahulu untuk memulai kuis.";
+  });
+
+  function startQuiz() {
+    state.participantName = nameInput.value.trim();
+    state.currentStep = 0;
+    state.score = 0;
+    state.correctCount = 0;
+    state.selectedAnswer = null;
+    state.answers = [];
+    
+    state.activeQuestions = shuffle(quizQuestions);
+
+    introView.classList.remove("active");
+    resultView.classList.remove("active");
+    restartBtn.classList.add("hidden");
+    
+    questionView.classList.add("active");
+    nextBtn.classList.remove("hidden");
+    progressTrack.classList.remove("hidden");
+
+    panelTitle.textContent = "Vocabulary Test";
+    footerNote.textContent = "Pilih salah satu jawaban yang benar untuk melanjutkan.";
+
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    state.selectedAnswer = null;
+    nextBtn.disabled = true;
+
+    const currentQ = state.activeQuestions[state.currentStep];
+
+    let lbl = `Level ${currentQ.level}`;
+    if (currentQ.level === 1) lbl = "A1 - Beginner";
+    else if (currentQ.level === 2) lbl = "A2 - Elementary";
+    else if (currentQ.level === 3) lbl = "B1 - Intermediate";
+    else if (currentQ.level === 4) lbl = "B2 - Upper-Intermediate";
+    else if (currentQ.level === 5) lbl = "C1/C2 - Advanced";
+
+    levelTag.textContent = lbl;
+    questionText.innerHTML = `Apa arti paling tepat dari kata: <span style="color:var(--blue)">"${currentQ.word}"</span>?`;
+
+    const pct = (state.currentStep / state.activeQuestions.length) * 100;
+    progressFill.style.width = `${pct}%`;
+    questionCounter.textContent = `Soal ${state.currentStep + 1} / ${state.activeQuestions.length}`;
+
+    optionsGrid.innerHTML = "";
+    
+    const shuffledOptions = shuffle(currentQ.options);
+    shuffledOptions.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "option-button";
+      btn.textContent = opt;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".option-button").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedAnswer = opt;
+        nextBtn.disabled = false;
+      });
+      optionsGrid.appendChild(btn);
+    });
+  }
+
+  // LOGIKA LANJUT SEKARANG SANGAT SEDERHANA TANPA ASYNC/AWAIT
+  nextBtn.addEventListener("click", () => {
+    if (!state.selectedAnswer) return;
+
+    const currentQ = state.activeQuestions[state.currentStep];
+    
+    // Langsung mencocokkan teks pilihan user dengan correctAnswer asli kuis
+    const isCorrect = (state.selectedAnswer === currentQ.correctAnswer);
+
+    state.answers.push({
+      word: currentQ.word,
+      selected: state.selectedAnswer,
+      correct: currentQ.correctAnswer,
+      isCorrect: isCorrect
+    });
+
+    if (isCorrect) {
+      state.correctCount++;
+      state.score += (currentQ.level * 10);
+    }
+
+    state.currentStep++;
+
+    if (state.currentStep < state.activeQuestions.length) {
+      loadQuestion();
+    } else {
+      showFinalResults();
+    }
+  });
+
+  function sendDataToSheets(nama, level, akurasi, skor) {
+    const dataKuis = {
+      nama: nama,
+      level: level,
+      akurasi: akurasi + "%",
+      skor: skor
+    };
+
+    fetch(urlSheets, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(dataKuis)
+    })
+    .then(() => console.log("Data berhasil terkirim ke Google Sheets!"))
+    .catch(err => console.error("Gagal mengirim data:", err));
+  }
+
+  function showFinalResults() {
+    questionView.classList.remove("active");
+    nextBtn.classList.add("hidden");
+    progressTrack.classList.add("hidden");
+    resultView.classList.add("active");
+
+    panelTitle.textContent = "Hasil Tes Selesai";
+    questionCounter.textContent = "Selesai";
+
+    const totalQuestions = state.activeQuestions.length;
+    const accuracy = Math.round((state.correctCount / totalQuestions) * 100);
+
+    let finalLevel = "A1 (Beginner)";
+    if (accuracy >= 90) { finalLevel = "C1/C2 (Advanced/Proficient)"; }
+    else if (accuracy >= 70) { finalLevel = "B2 (Upper-Intermediate)"; }
+    else if (accuracy >= 50) { finalLevel = "B1 (Intermediate)"; }
+    else if (accuracy >= 25) { finalLevel = "A2 (Elementary)"; }
+
+    document.getElementById("predictedLevel").textContent = finalLevel;
+    document.getElementById("displayParticipantName").textContent = state.participantName;
+    
+    // MENAMPILKAN SKOR, AKURASI, DAN TOTAL BENAR KE HALAMAN SCREEN
+    scoreValue.textContent = state.score;
+    accuracyValue.textContent = `${accuracy}%`;
+    completionValue.textContent = `${state.correctCount} dari ${totalQuestions} Benar`;
+
+    let reviewContainer = document.getElementById("reviewContainer");
+    reviewContainer.innerHTML = "<h3 style='margin-bottom: 1rem; color: var(--text); border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-top: 2rem;'>Rincian Koreksi Jawaban:</h3>";
+
+    // MERENDER RINCIAN JAWABAN BENAR/SALAH SECARA INSTAN TANPA LEWAT PROSES DECRYPT HASH
+    for (let i = 0; i < state.answers.length; i++) {
+      const ans = state.answers[i];
+
+      const item = document.createElement("div");
+      item.style.padding = "1rem";
+      item.style.marginBottom = "0.75rem";
+      item.style.borderRadius = "10px";
+      item.style.borderLeft = ans.isCorrect ? "5px solid #10b981" : "5px solid #ef4444";
+      item.style.backgroundColor = ans.isCorrect ? "#f0fdf4" : "#fef2f2";
+
+      item.innerHTML = `
+        <p style="font-weight: 600; margin-bottom: 0.25rem; color: var(--text)">
+          No. ${i + 1}: Arti kata "${ans.word}"
+        </p>
+        <p style="font-size: 0.9rem; color: #4b5563;">
+          Jawaban Anda: <span style="font-weight: 600; color: ${ans.isCorrect ? '#10b981' : '#ef4444'}">${ans.selected}</span> 
+          (${ans.isCorrect ? '✅ Benar' : '❌ Salah'})
+        </p>
+        ${!ans.isCorrect ? `<p style="font-size: 0.9rem; color: #4b5563; margin-top: 0.15rem;">Kunci Jawaban: <span style="font-weight:600; color:#10b981">${ans.correct}</span></p>` : ''}
+      `;
+      reviewContainer.appendChild(item);
+    }
+
+    footerNote.textContent = "Data Anda telah otomatis tersimpan ke server Spreadsheet kami.";
+    restartBtn.classList.remove("hidden");
+
+    sendDataToSheets(state.participantName, finalLevel, accuracy, state.score);
+  }
+
+  startBtn.addEventListener("click", startQuiz);
+  restartBtn.addEventListener("click", startQuiz);
+</script>
+
+</body>
+</html>
